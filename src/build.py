@@ -99,3 +99,7 @@ if __name__ == "__main__":
         write(out, re.sub(r'(?<=["\s])shared/', up + "shared/", t))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}sitemap.xml\n")
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE["url"]}</loc></url></urlset>\n')
+    # The old address (GitHub Pages) shows the main folder: send those visitors to the new site.
+    write("../index.html", f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{SITE["title"]}</title>\n'
+          f'<link rel="canonical" href="{SITE["url"]}"><meta http-equiv="refresh" content="0; url={SITE["url"]}"></head>\n'
+          f'<body><p>Maynard Custom has moved: <a href="{SITE["url"]}">{SITE["url"]}</a></p></body></html>\n')
