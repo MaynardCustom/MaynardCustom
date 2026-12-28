@@ -1,0 +1,10 @@
+{
+  // Tells Cloudflare to publish only the finished website in site/.
+  // "name" must stay the same as the project name in Cloudflare.
+  "name": "maynardcustom",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./site/",
+    "not_found_handling": "404-page"
+  }
+}

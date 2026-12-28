@@ -1,6 +1,6 @@
 """Everything the site says, in one place. Edit here, run `python3 src/build.py`, every page updates."""
 SITE = dict(name="Maynard Custom", email="maynardscustom@gmail.com", form="https://formspree.io/f/moealpve",
-            url="https://maynardcustom.pages.dev/",
+            url="https://maynardcustom.maynardscustom.workers.dev/",
             title="Maynard Custom | Custom PCs built by Walter Maynard",
             desc="Custom gaming and work PCs, built by hand by Walter Maynard. Planned around your budget, every deal shown to you, Windows installed and fully checked before you get it.")
 
