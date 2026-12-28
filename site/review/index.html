@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Leave a review | Maynard Custom</title>
+<meta name="description" content="Custom gaming and work PCs, built by hand by Walter Maynard. Planned around your budget, every deal shown to you, Windows installed and fully checked before you get it."><meta name="theme-color" content="#0a3b2d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../shared/img/touch-icon.png"><link rel="preload" href="../shared/fonts/headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css"><script>document.documentElement.classList.add("js")</script>
+<style>
+html{--bg:#0a3b2d;--ink:#f1f7f1;--soft:#b9d4c5;--accent:#ffca2b;--on-accent:#171204;--line:rgba(241,247,241,.2);--field:rgba(0,0,0,.26);--field-line:rgba(241,247,241,.5);--r:4px;--gold:#d9a441;background:var(--bg)}
+body{font:400 18px/1.55 Instrument,system-ui,sans-serif;background:repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px),var(--bg);min-height:100svh}
+main{width:min(720px,100%);margin:auto;padding:clamp(24px,6vw,70px) 20px 90px}
+.logo{display:inline-flex;gap:11px;align-items:center;font-weight:700;font-size:20px;text-decoration:none;min-height:44px}.logo .mark{color:var(--accent);font-size:25px}
+h1{font:700 clamp(50px,10vw,92px)/1 Headline,"Arial Narrow",sans-serif;letter-spacing:-.018em;margin:26px 0 16px}main>p{color:var(--soft);margin-bottom:34px;max-width:32em;font-size:19px}
+/* the form sits on a memory stick, like the reviews on the home page */
+.form{background:linear-gradient(180deg,#2c3436,#171c1d);border-radius:5px;padding:clamp(26px,5vw,48px) clamp(20px,5vw,48px) 58px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.form::before{content:"";position:absolute;inset:0 0 auto;height:7px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#37e0ff,#7dffc4,#ffd76a,#ff8a6a)}
+.form::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:14px;background:linear-gradient(90deg,transparent 57%,#171c1d 57% 58.6%,transparent 58.6%),repeating-linear-gradient(90deg,var(--gold) 0 6px,#15191a 6px 9px)}
+.form .ok1{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start}.form .ok1 input{width:24px;height:24px;min-height:0;accent-color:var(--accent)}.form .ok1 span{font-weight:500}
+</style></head>
+<body><main><a class="logo" href="../"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 4h5.2v32H3zM10.2 11h5.2v25h-5.2zM17.4 18h5.2v18h-5.2zM24.6 11h5.2v25h-5.2zM31.8 4H37v32h-5.2z" fill="currentColor"/></svg>Maynard Custom</a>
+<h1>How’s your PC doing?</h1><p>A few honest sentences help the next person decide. What did you want, how did it go, and how does it run now?</p>
+<form class="form" data-review action="https://formspree.io/f/moealpve" method="POST"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true"><input type="hidden" name="_subject" value="New review from a customer">
+<label><span>First name and last initial</span><input name="name" autocomplete="off" required placeholder="Noah H."></label>
+<label><span>Your email <small>not shown</small></span><input type="email" name="email" autocomplete="email" required></label>
+<label class="wide"><span>Your review</span><textarea name="review" rows="6" required></textarea></label>
+<label class="wide ok1"><input type="checkbox" name="can_publish" value="yes" required><span>Walter can show this on the website with my first name and last initial.</span></label>
+<button class="send" type="submit">Send my review</button><p class="status" role="status" aria-live="polite"></p></form></main>
+<script>
+(function () {
+  var f = document.querySelector("[data-review]"), s = f.querySelector(".status"), b = f.querySelector(".send");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!f.reportValidity()) return; b.disabled = true;
+    fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw 0; f.reset(); s.className = "status ok"; s.textContent = "Thank you. That really helps."; })
+      .catch(function () { s.className = "status bad"; s.textContent = "That didn’t send. You can email it to maynardscustom@gmail.com instead."; })
+      .finally(function () { b.disabled = false; });
+  });
+})();
+</script></body></html>
