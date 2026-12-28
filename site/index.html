@@ -64,7 +64,7 @@ h3{font-weight:700;font-stretch:84%;letter-spacing:-.01em;line-height:1.1}
 .view circle{fill:#07261c;stroke:var(--gold);stroke-width:4}.view text{display:none}
 .inside{height:235svh;pointer-events:none}.inside div{width:min(560px,42vw);padding-top:8svh}.inside p{font-size:clamp(19px,1.5vw,25px);line-height:1.4;margin-top:20px}
 /* the receipt prints itself */
-.bill{min-height:128svh}.bill>div{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,80px);padding-block:clamp(26px,5svh,64px)}
+.bill{min-height:128svh}.bill>div{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,80px);padding-block:calc(var(--bar) + clamp(10px,2.4svh,30px)) clamp(16px,3svh,40px)}
 .bill h2{font-size:clamp(42px,min(5.6vw,10svh),100px)}.bill p.lead{max-width:26em;margin-top:16px}
 .printer{align-self:center;justify-self:end;width:min(500px,100%);position:relative}
 .printer::before{content:"";display:block;height:20px;margin-inline:-18px;border-radius:5px;background:linear-gradient(#0a0d0d 0 45%,#000 45% 60%,#262d2f 60%);box-shadow:0 12px 24px rgba(0,0,0,.45);position:relative;z-index:1}
@@ -268,7 +268,7 @@ html:not(.js) .story,.nogl .story{margin-top:0}html:not(.js) .inside,.nogl .insi
     tags.forEach(function (t, i) { t.g = ["path", "path", "circle", "text"].map(function (n) { var e = document.createElementNS(NS, n); svg.append(e); return e; }); t.g[1].setAttribute("class", "sig"); t.g[1].style.setProperty("--n", i); t.g[3].textContent = $("i", t).textContent = i + 1; });
     var lay = function () {
       var w = view.clientWidth, h = view.clientHeight, m = small(), edge = m ? 16 : $(".big").getBoundingClientRect().left;
-      tags.forEach(function (t, i) { var l = t.dataset.side === "l", y = m ? [0.085, 0.185, 0.755, 0.865][i % 4] * h : t.dataset.y / 100 * h; t.style.top = y + "px"; t.style.left = l ? edge + "px" : m ? "50vw" : "auto"; t.style.right = l || m ? "auto" : Math.max(edge, 84) + "px"; t.style.textAlign = l || m ? "left" : "right"; t.g[2].setAttribute("r", m ? 11 : 6); var r = document.createRange(); r.selectNodeContents($("b", t)); var tw = Math.max.apply(null, [].map.call(r.getClientRects(), function (c) { return c.width; })); t.ax = l ? edge + tw + 14 : w - Math.max(edge, 84) - tw - 14; t.ay = y + t.offsetHeight * 0.66; });
+      tags.forEach(function (t, i) { var l = t.dataset.side === "l", y = Math.max(bar.offsetHeight + 8 + (m && i % 4 === 1 ? 64 : 0), m ? [0.085, 0.185, 0.755, 0.865][i % 4] * h : t.dataset.y / 100 * h); t.style.top = y + "px"; t.style.left = l ? edge + "px" : m ? "50vw" : "auto"; t.style.right = l || m ? "auto" : Math.max(edge, 84) + "px"; t.style.textAlign = l || m ? "left" : "right"; t.g[2].setAttribute("r", m ? 11 : 6); var r = document.createRange(); r.selectNodeContents($("b", t)); var tw = Math.max.apply(null, [].map.call(r.getClientRects(), function (c) { return c.width; })); t.ax = l ? edge + tw + 14 : w - Math.max(edge, 84) - tw - 14; t.ay = y + t.offsetHeight * 0.66; });
     };
     var trace = function (x1, y1, x2, y2) { var s = x2 > x1 ? 1 : -1, dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1), v = y2 > y1 ? 1 : -1; if (dy > dx) return "M" + x1 + " " + y1 + "L" + x2 + " " + (y1 + v * dx) + "V" + y2; var a = Math.min(40, (dx - dy) / 2); return "M" + x1 + " " + y1 + "H" + (x1 + s * a) + "L" + (x1 + s * (a + dy)) + " " + y2 + "H" + x2; };
     R.onframe = function () {
@@ -283,10 +283,15 @@ html:not(.js) .story,.nogl .story{margin-top:0}html:not(.js) .inside,.nogl .insi
   }
   function flat() { R = null; root.classList.add("nogl", "on"); }
   var js = document.createElement("script"); js.src = "shared/rig.js"; js.onload = start3D; js.onerror = flat; document.body.append(js);
+  /* the menu stays put during the whole 3D scene. After it, it hides going down and returns going up, and ignores tiny movements */
   var last = 0;
+  function menu(y) {
+    var locked = y < scene.offsetHeight - bar.offsetHeight; if (locked) bar.classList.remove("up");
+    if (Math.abs(y - last) > 8) { bar.classList.toggle("up", !locked && y > last); last = y; }
+  }
   var words = [$(".inside div"), $(".bill .wrap > div")];
   function move() {
-    var y = scrollY, h = innerHeight, p = y / h, m = small(), total = (scene.offsetHeight - h) / h; bar.classList.toggle("up", y > last + 2 && y > h * 0.25); if (Math.abs(y - last) > 2) last = y; root.classList.toggle("far", p > 0.4); if (!R) return;
+    var y = scrollY, h = innerHeight, p = y / h, m = small(), total = (scene.offsetHeight - h) / h; menu(y); root.classList.toggle("far", p > 0.4); if (!R) return;
     /* these words ride up past the PC, so they only show once they are clear of it */
     var t0 = $("h2", words[0]).getBoundingClientRect().top / h, t1 = $("h2", words[1]).getBoundingClientRect().top / h; words[0].style.opacity = m ? 1 - mid(0.27, 0.37, t0) : 1; words[1].style.opacity = m ? 1 : 1 - mid(0.21, 0.32, t1);
     var open = mid(0.25, 1.3, p) * (1 - mid(2.35, 3, p)), bill = mid(2.4, 3.05, p), top = 1 - mid(0.1, 0.95, p), hero = 1 - mid(0, 0.28, p), peek = (mood.open || 0) * hero;
