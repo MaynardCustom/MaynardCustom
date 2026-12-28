@@ -3,7 +3,6 @@
 - `site/` is the finished website. This folder is what goes online.
 - `src/content.py` holds every text, price, build, review and question. **This is the file to edit.**
 - `index.html` in the main folder only sends visitors of the old GitHub address to the new site. `src/build.py` writes it.
-- `wrangler.jsonc` tells Cloudflare to publish only `site/`.
 - `src/pages/` holds the layout of the pages, `src/3d/rig.js` the 3D PC.
 
 ## Change something
